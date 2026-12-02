@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: db-import-worker
-        image: envirodgi/db-rails-server:28c9dc29c846cad68a359a9523079d55b08675d4
+        image: envirodgi/db-rails-server:f309c0db1d16c5e20b80300f30e54cbb02bd17ec
         command: ['bundle', 'exec', 'good_job', 'start']
         imagePullPolicy: Always
         resources:
