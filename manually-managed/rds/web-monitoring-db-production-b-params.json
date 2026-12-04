@@ -244,10 +244,10 @@
         },
         {
             "ParameterName": "autovacuum_max_workers",
-            "ParameterValue": "GREATEST({DBInstanceClassMemory/64371566592},3)",
+            "ParameterValue": "LEAST(GREATEST({DBInstanceClassMemory/64371566592},3),24)",
             "Description": "Sets the maximum number of simultaneously running autovacuum worker processes.",
             "Source": "system",
-            "ApplyType": "static",
+            "ApplyType": "dynamic",
             "DataType": "integer",
             "AllowedValues": "1-262143",
             "IsModifiable": true,
@@ -316,6 +316,16 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "autovacuum_vacuum_max_threshold",
+            "Description": "Maximum number of tuple updates or deletes prior to vacuum.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "integer",
+            "AllowedValues": "-1-2147483647",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "autovacuum_vacuum_scale_factor",
             "ParameterValue": "0.1",
             "Description": "Number of tuple updates or deletes prior to vacuum as a fraction of reltuples.",
@@ -333,6 +343,17 @@
             "ApplyType": "dynamic",
             "DataType": "integer",
             "AllowedValues": "0-2147483647",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "autovacuum_worker_slots",
+            "ParameterValue": "LEAST(GREATEST({DBInstanceClassMemory/32185783296},16),32)",
+            "Description": "Sets the number of backend slots to allocate for autovacuum workers.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "integer",
+            "AllowedValues": "1-262143",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -355,7 +376,7 @@
             "DataType": "integer",
             "AllowedValues": "1-900000",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -366,7 +387,7 @@
             "DataType": "integer",
             "AllowedValues": "1-900000",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -501,6 +522,7 @@
         },
         {
             "ParameterName": "client_connection_check_interval",
+            "ParameterValue": "60000",
             "Description": "time between checks for client disconnection while running queries",
             "Source": "engine-default",
             "ApplyType": "dynamic",
@@ -641,6 +663,17 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "cron.launch_active_jobs",
+            "ParameterValue": "on",
+            "Description": "Launches active jobs.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "string",
+            "AllowedValues": "on,off",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "cron.log_min_messages",
             "ParameterValue": "warning",
             "Description": "log_min_messages for the launcher bgworker",
@@ -681,6 +714,16 @@
             "ApplyType": "static",
             "DataType": "integer",
             "AllowedValues": "0-100",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "cron.timezone",
+            "ParameterValue": "GMT",
+            "Description": "Sets the timezone for cron schedule.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "string",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -906,6 +949,16 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "enable_distinct_reordering",
+            "Description": "Enables reordering of DISTINCT pathkeys.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "on,off",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "enable_gathermerge",
             "Description": "Enables the planner's use of gather merge plans.",
             "Source": "engine-default",
@@ -1077,6 +1130,16 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "enable_self_join_elimination",
+            "Description": "Enables removal of unique self-joins.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "on,off",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "enable_seqscan",
             "Description": "Enables the planners use of sequential-scan plans.",
             "Source": "engine-default",
@@ -1144,6 +1207,16 @@
             "DataType": "integer",
             "AllowedValues": "-15-3",
             "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "file_copy_method",
+            "Description": "Selects the file copy method",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "string",
+            "AllowedValues": "copy",
+            "IsModifiable": false,
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -1363,6 +1436,16 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "idle_replication_slot_timeout",
+            "Description": "Sets the duration a replication slot can remain idle before it is invalidated.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "integer",
+            "AllowedValues": "0-2147483647",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "idle_session_timeout",
             "Description": "Terminate any session that has been idle (that is, waiting for a client query), but not within an open transaction, for longer than the specified amount of time",
             "Source": "engine-default",
@@ -1396,6 +1479,48 @@
         {
             "ParameterName": "io_combine_limit",
             "Description": "Limit on the size of data reads and writes in one OS call.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "integer",
+            "AllowedValues": "1-128",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "io_max_combine_limit",
+            "Description": "Server-wide limit that clamps io_combine_limit.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "integer",
+            "AllowedValues": "1-128",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "io_max_concurrency",
+            "Description": "Max number of IOs that one process can execute simultaneously",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "integer",
+            "AllowedValues": "-1-1024",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "io_method",
+            "ParameterValue": "sync",
+            "Description": "Selects the method for executing asynchronous I/O.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "string",
+            "AllowedValues": "sync,worker",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "io_workers",
+            "ParameterValue": "GREATEST({log(DBInstanceClassMemory/8589934592)},3)",
+            "Description": "Number of IO worker processes, for io_method=worker",
             "Source": "engine-default",
             "ApplyType": "dynamic",
             "DataType": "integer",
@@ -1535,11 +1660,11 @@
         },
         {
             "ParameterName": "log_connections",
-            "Description": "Logs each successful connection.",
+            "Description": "Logs specified aspects of connection establishment and setup",
             "Source": "engine-default",
             "ApplyType": "dynamic",
-            "DataType": "boolean",
-            "AllowedValues": "0,1",
+            "DataType": "list",
+            "AllowedValues": "receipt, authentication, authorization, setup_durations, all",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -1621,7 +1746,7 @@
             "Source": "system",
             "ApplyType": "dynamic",
             "DataType": "string",
-            "AllowedValues": "postgresql.log.%Y-%m-%d,postgresql.log.%Y-%m-%d-%H",
+            "AllowedValues": "postgresql.log.%Y-%m-%d,postgresql.log.%Y-%m-%d-%H,postgresql.log.%Y-%m-%d-%H%M",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -1663,7 +1788,18 @@
             "Source": "system",
             "ApplyType": "dynamic",
             "DataType": "string",
-            "IsModifiable": false,
+            "AllowedValues": "%t:%r:%u@%d:[%p]:,%m:%r:%u@%d:[%p]:%l:%e:%s:%v:%x:%c:%q%a:",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "log_lock_failures",
+            "Description": "Logs lock failures.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "on,off",
+            "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -1900,6 +2036,17 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "max_active_replication_origins",
+            "ParameterValue": "20",
+            "Description": "Sets the maximum number of active replication origins.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "integer",
+            "AllowedValues": "0-262143",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "max_connections",
             "ParameterValue": "LEAST({DBInstanceClassMemory/9531392},5000)",
             "Description": "Sets the maximum number of concurrent connections.",
@@ -1974,7 +2121,7 @@
         },
         {
             "ParameterName": "max_parallel_workers",
-            "ParameterValue": "GREATEST(${DBInstanceVCPU/2},8)",
+            "ParameterValue": "GREATEST({DBInstanceVCPU/2},8)",
             "Description": "Sets the maximum number of parallel workers than can be active at one time.",
             "Source": "engine-default",
             "ApplyType": "dynamic",
@@ -2120,12 +2267,22 @@
         },
         {
             "ParameterName": "max_worker_processes",
-            "ParameterValue": "GREATEST(${DBInstanceVCPU*2},8)",
+            "ParameterValue": "GREATEST({DBInstanceVCPU*2},8)",
             "Description": "Sets the maximum number of concurrent worker processes.",
             "Source": "engine-default",
             "ApplyType": "static",
             "DataType": "integer",
             "AllowedValues": "0-262143",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "md5_password_warnings",
+            "Description": "Enables deprecation warnings for MD5 passwords.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "on,off",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -2302,7 +2459,7 @@
         },
         {
             "ParameterName": "pgactive.init_node_parallel_jobs",
-            "ParameterValue": "GREATEST(${DBInstanceVCPU/2},8)",
+            "ParameterValue": "GREATEST({DBInstanceVCPU/2},8)",
             "Description": "Sets parallel jobs to be used by dump and restore while logical join of a node.",
             "Source": "engine-default",
             "ApplyType": "dynamic",
@@ -2467,7 +2624,7 @@
             "DataType": "string",
             "AllowedValues": "on,off",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -2479,7 +2636,7 @@
             "DataType": "integer",
             "AllowedValues": "0-2147483647",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -2491,7 +2648,7 @@
             "DataType": "float",
             "AllowedValues": "0-1",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3100,7 +3257,7 @@
             "ApplyType": "dynamic",
             "DataType": "string",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3110,7 +3267,7 @@
             "ApplyType": "static",
             "DataType": "string",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3121,7 +3278,7 @@
             "DataType": "integer",
             "AllowedValues": "1-256",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3131,7 +3288,7 @@
             "ApplyType": "dynamic",
             "DataType": "string",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3142,7 +3299,7 @@
             "DataType": "string",
             "AllowedValues": "on,off,require",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3153,7 +3310,7 @@
             "DataType": "string",
             "AllowedValues": "on,off,require",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3163,7 +3320,7 @@
             "ApplyType": "dynamic",
             "DataType": "string",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3184,7 +3341,7 @@
             "DataType": "boolean",
             "AllowedValues": "0,1",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3204,6 +3361,16 @@
             "ApplyType": "dynamic",
             "DataType": "string",
             "AllowedValues": "auto,force_generic_plan,force_custom_plan",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "plv8.memory_limit",
+            "Description": "Memory limit for the per-user heap usage on each connection, in MB",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "integer",
+            "AllowedValues": "256-3096",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -3287,7 +3454,7 @@
             "DataType": "integer",
             "AllowedValues": "64-9192",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3338,7 +3505,18 @@
             "ApplyType": "dynamic",
             "DataType": "string",
             "IsModifiable": true,
-            "MinimumEngineVersion": "17.1",
+            "MinimumEngineVersion": "18.1",
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "rds.blue_green_replication_type",
+            "ParameterValue": "physical",
+            "Description": "Sets the replication type for RDS managed Blue Green deployment.",
+            "Source": "system",
+            "ApplyType": "dynamic",
+            "DataType": "string",
+            "AllowedValues": "physical,logical",
+            "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3418,6 +3596,17 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "rds.iam_auth_for_replication",
+            "ParameterValue": "0",
+            "Description": "Enables IAM Authentication for replication connections.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "0,1",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "rds.logical_replication",
             "ParameterValue": "0",
             "Description": "Enables logical decoding.",
@@ -3472,6 +3661,17 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "rds.replica_identity_full",
+            "ParameterValue": "0",
+            "Description": "This parameter can be used to override the REPLICA IDENTITY of all database tables to FULL.",
+            "Source": "system",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "0,1",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "rds.restrict_password_commands",
             "Description": "restricts password-related commands to members of rds_password",
             "Source": "system",
@@ -3493,6 +3693,16 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "recovery_min_apply_delay",
+            "Description": "(ms) Sets the time to wait before a read replica replays a transaction commit.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "integer",
+            "AllowedValues": "0-86400000",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "recovery_prefetch",
             "ParameterValue": "off",
             "Description": "Prefetch referenced blocks during recover",
@@ -3501,6 +3711,53 @@
             "DataType": "string",
             "AllowedValues": "off,on,try",
             "IsModifiable": false,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "recovery_target",
+            "Description": "Specifies that recovery should end as soon as a consistent state is reached.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "string",
+            "AllowedValues": "immediate",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "recovery_target_inclusive",
+            "Description": "Specifies whether to stop just after the specified recovery target (on), or just before the recovery target (off).",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "boolean",
+            "AllowedValues": "0,1",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "recovery_target_lsn",
+            "Description": "Specifies the LSN of the write-ahead log location up to which recovery will proceed.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "string",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "recovery_target_time",
+            "Description": "Specifies the time stamp up to which recovery will proceed.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "string",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "recovery_target_xid",
+            "Description": "Specifies the transaction ID up to which recovery will proceed.",
+            "Source": "engine-default",
+            "ApplyType": "static",
+            "DataType": "string",
+            "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3543,6 +3800,16 @@
             "DataType": "boolean",
             "AllowedValues": "0,1",
             "IsModifiable": false,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "restrict_nonsystem_relation_kind",
+            "Description": "Prohibits access to non-system relations of specified kinds.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "list",
+            "AllowedValues": "view,foreign-table",
+            "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3655,7 +3922,7 @@
             "Source": "system",
             "ApplyType": "static",
             "DataType": "list",
-            "AllowedValues": "auto_explain,orafce,pgaudit,pglogical,pg_bigm,pg_cron,pg_hint_plan,pg_prewarm,pg_similarity,pg_stat_statements,pg_tle,pg_transport,plprofiler,plrust",
+            "AllowedValues": "auto_explain,orafce,pgaudit,pglogical,pg_bigm,pg_cron,pg_hint_plan,pg_overexplain,pg_prewarm,pg_similarity,pg_stat_monitor,pg_stat_statements,pg_tle,pg_transport,plprofiler",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -3696,7 +3963,19 @@
             "Source": "engine-default",
             "ApplyType": "dynamic",
             "DataType": "list",
-            "IsModifiable": false,
+            "AllowedValues": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "ssl_groups",
+            "ParameterValue": "prime256v1:X25519",
+            "Description": "Sets the named group(s) to use for TLS key exchange",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "list",
+            "AllowedValues": "X25519MLKEM768, SecP256r1MLKEM768, X25519, prime256v1, secp384r1",
+            "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
         {
@@ -3727,6 +4006,16 @@
             "ApplyType": "dynamic",
             "DataType": "string",
             "AllowedValues": "TLSv1.2,TLSv1.3",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "ssl_tls13_ciphers",
+            "Description": "Sets the list of allowed TLSv1.3 cipher suites",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "list",
+            "AllowedValues": "TLS_AES_128_GCM_SHA256, TLS_AES_256_GCM_SHA384",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
@@ -3944,6 +4233,17 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "track_cost_delay_timing",
+            "ParameterValue": "on",
+            "Description": "Collects timing statistics for cost-based vacuum delay.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "on,off",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "track_counts",
             "Description": "Collects statistics on database activity.",
             "Source": "engine-default",
@@ -4152,6 +4452,16 @@
             "ApplyMethod": "pending-reboot"
         },
         {
+            "ParameterName": "vacuum_max_eager_freeze_failure_rate",
+            "Description": "Fraction of pages in a relation vacuum can scan and fail to freeze before disabling eager scanning.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "float",
+            "AllowedValues": "0-1",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
             "ParameterName": "vacuum_multixact_failsafe_age",
             "ParameterValue": "1200000000",
             "Description": "Specifies the maximum age (in transactions) that a table's pg_class.relminmxid field can attain before VACUUM takes extraordinary measures to avoid system-wide multixact ID wraparound failure",
@@ -4179,6 +4489,16 @@
             "ApplyType": "dynamic",
             "DataType": "integer",
             "AllowedValues": "0-2000000000",
+            "IsModifiable": true,
+            "ApplyMethod": "pending-reboot"
+        },
+        {
+            "ParameterName": "vacuum_truncate",
+            "Description": "Enables vacuum to truncate empty pages at the end of the table.",
+            "Source": "engine-default",
+            "ApplyType": "dynamic",
+            "DataType": "boolean",
+            "AllowedValues": "on,off",
             "IsModifiable": true,
             "ApplyMethod": "pending-reboot"
         },
