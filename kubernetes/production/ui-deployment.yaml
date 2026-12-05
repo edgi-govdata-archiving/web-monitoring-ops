@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: ui
-        image: envirodgi/ui:b733945d38ed134ada4fce83eca16f958e3dd7e3
+        image: envirodgi/ui:1314fbf9f9edad801567656bfe7ca45cfa542c56
         imagePullPolicy: Always
         ports:
         - containerPort: 3001
