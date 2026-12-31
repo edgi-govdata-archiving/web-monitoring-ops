@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name:  rails-server
-        image: envirodgi/db-rails-server:abdb2ce4c53490e3aa84b77af466dc15d744b544
+        image: envirodgi/db-rails-server:c247db66504c5ed9c823285acb098463b4851a3c
         imagePullPolicy: Always
         ports:
         - containerPort: 3000
